@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper to validate complete Reservation payload shape
+    function isValidReservation(data) {
+      return data.keys().hasAll(['userId', 'name', 'phone', 'email', 'date', 'time', 'guests', 'status', 'notes', 'createdAt', 'updatedAt'])
+        && data.keys().size() == 11
+        && data.userId is string && data.userId.size() <= 128
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.phone is string && data.phone.size() > 0 && data.phone.size() <= 30
+        && data.email is string && data.email.size() > 0 && data.email.size() <= 100
+        && data.date is string && data.date.size() == 10
+        && data.time is string && data.time.size() >= 4 && data.time.size() <= 8
+        && data.guests is int && data.guests > 0 && data.guests <= 20
+        && data.status is string && (data.status == 'pending' || data.status == 'confirmed' || data.status == 'cancelled' || data.status == 'completed')
+        && data.notes is string && data.notes.size() <= 1000;
+    }
+
+    // Helper to validate Settings configuration payload shape
+    function isValidSetting(data) {
+      return data.keys().hasAll(['capacityPerSlot', 'businessHours', 'adminEmails'])
+        && data.keys().size() == 3
+        && data.capacityPerSlot is int && data.capacityPerSlot > 0
+        && data.businessHours is list
+        && data.adminEmails is list;
+    }
+
+    // Allow read & write access to the Reservations collections
+    match /reservations/{reservationId} {
+      allow read: if true;
+      allow write: if isValidReservation(request.resource.data) || request.resource == null;
+    }
+
+    // Allow read & write access to the Settings collections
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isValidSetting(request.resource.data) || request.resource == null;
+    }
+
+    // Catch-all safety fallback for other structures
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

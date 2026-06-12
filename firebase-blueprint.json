@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "Reservation": {
+      "title": "Reservation",
+      "description": "A booking record representing a dining reservation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who made the reservation."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the contact person."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number."
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact email address."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The booking date (YYYY-MM-DD)."
+        },
+        "time": {
+          "type": "string",
+          "description": "The selected time slot (e.g., '12:00')."
+        },
+        "guests": {
+          "type": "integer",
+          "description": "Number of diners."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "cancelled", "completed"],
+          "description": "Current status of the reservation."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Special request details or allergies."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when reservation was made."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when reservation was last updated."
+        }
+      },
+      "required": ["userId", "name", "phone", "email", "date", "time", "guests", "status"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Restaurant-wide settings and capacity thresholds.",
+      "type": "object",
+      "properties": {
+        "capacityPerSlot": {
+          "type": "integer",
+          "description": "Maximum total guest capacity per booking time slot."
+        },
+        "businessHours": {
+          "type": "array",
+          "description": "Available booking slots."
+        },
+        "adminEmails": {
+          "type": "array",
+          "description": "Lists of user emails designated as system administrators."
+        }
+      },
+      "required": ["capacityPerSlot", "businessHours", "adminEmails"]
+    }
+  },
+  "firestore": {
+    "reservations/{reservationId}": {
+      "schema": "Reservation",
+      "description": "Collection of all restaurant reservation records."
+    },
+    "settings/{settingId}": {
+      "schema": "Setting",
+      "description": "Global settings parameters for capacity control."
+    }
+  }
+}

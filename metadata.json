@@ -1,0 +1,6 @@
+{
+  "name": "Restaurant Reservation System",
+  "description": "A comprehensive Traditional Chinese (繁體中文) Restaurant Reservation System featuring secure member login/registration via Firebase Auth, full booking flow with real-time capacity slot blocking, and an Admin Management Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
